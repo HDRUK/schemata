@@ -19,3 +19,21 @@ learning:
   content:
     title: "Learnings"
     description: "The learnings in full. May include formatting, block quotes and attributed quotes."
+
+qualifiedAnswer:
+  answer:
+    title: "Answer"
+    description: "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No."
+  detail:
+    title: "Detail"
+    description: "Supporting text for the answer, in full as supplied."
+
+missingValue:
+  field:
+    title: "Field"
+    description: "Dot-separated path of the missing field, for example consentAndAccess.other."
+    examples:
+      - "consentAndAccess.other"
+  reason:
+    title: "Reason"
+    description: "Why the value is missing. 'not applicable': the field does not apply to this record. 'not collected': the value will always be missing. 'not provided': the value may be added later. 'restricted access': the value exists but cannot be included in a public record."

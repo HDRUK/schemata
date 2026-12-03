@@ -80,3 +80,6 @@ from .ParticipantLocation import ParticipantLocation
 from .Year import Year
 from .RichText import RichText
 from .RecordType import RecordType
+from .YesNoUncertain import YesNoUncertain
+from .FundingSourceType import FundingSourceType, FundingSourceTypes
+from .MissingValueReason import MissingValueReason

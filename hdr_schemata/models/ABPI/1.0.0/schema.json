@@ -1,0 +1,718 @@
+{
+      "$defs": {
+            "ConsentAndAccess": {
+                  "additionalProperties": false,
+                  "properties": {
+                        "consentModel": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "How participants consented to the use of their samples and data.",
+                              "title": "Consent model"
+                        },
+                        "accessModel": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "How researchers apply for and are granted access.",
+                              "title": "Access model"
+                        },
+                        "industryAccessibility": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/QualifiedAnswer"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Whether the pharmaceutical industry can access the resource.",
+                              "title": "Pharmaceutical industry accessibility"
+                        },
+                        "dataLinkage": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/QualifiedAnswer"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Whether the resource's data is linked to other data sources.",
+                              "title": "Data linkage"
+                        },
+                        "dataLinkageTypes": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Data sources the resource is linked to.",
+                              "title": "Types of data linkage"
+                        },
+                        "other": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Any further detail on consent and access.",
+                              "title": "Other (consent and access)"
+                        }
+                  },
+                  "title": "ConsentAndAccess",
+                  "type": "object"
+            },
+            "DiseaseAreaSamplesAndData": {
+                  "additionalProperties": false,
+                  "properties": {
+                        "therapeuticArea": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Broad therapeutic areas the resource covers.",
+                              "title": "Therapeutic area"
+                        },
+                        "therapeuticAreaFocus": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Specific diseases or conditions within those areas.",
+                              "title": "Therapeutic area focus"
+                        },
+                        "sampleTypes": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Kinds of biological sample the resource holds.",
+                              "title": "Type(s) of biological sample collected"
+                        },
+                        "clinicalDataTypes": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Kinds of clinical data the resource holds.",
+                              "title": "Type(s) of clinical data"
+                        },
+                        "supplementaryData": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Further data available alongside the samples and clinical data.",
+                              "title": "Supplementary data available"
+                        },
+                        "other": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Any further detail on samples and data.",
+                              "title": "Other (samples and data)"
+                        }
+                  },
+                  "title": "DiseaseAreaSamplesAndData",
+                  "type": "object"
+            },
+            "EntityReference": {
+                  "additionalProperties": false,
+                  "properties": {
+                        "gatewayId": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/OneHundredFiftyCharacters"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Identifier of the entity on the Gateway, as text, if it is listed there. Leave empty for entities that are not on the Gateway.",
+                              "title": "Gateway identifier"
+                        },
+                        "title": {
+                              "allOf": [
+                                    {
+                                          "$ref": "#/$defs/TwoHundredFiftyFiveCharacters"
+                                    }
+                              ],
+                              "description": "Name of the entity, shown whether or not it is listed on the Gateway.",
+                              "title": "Title"
+                        },
+                        "url": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/Url"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Link to the entity, for entities that are not on the Gateway.",
+                              "title": "URL"
+                        }
+                  },
+                  "required": [
+                        "title"
+                  ],
+                  "title": "EntityReference",
+                  "type": "object"
+            },
+            "FundingAndGovernance": {
+                  "additionalProperties": false,
+                  "properties": {
+                        "fundingSourceType": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/FundingSourceTypes"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Categories of the resource's current funding. 'Uncertain' is used alone when the category could not be resolved from sources.",
+                              "title": "Funding source type"
+                        },
+                        "currentFunders": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Named current funders of the resource, in full.",
+                              "title": "Current funding source(s)"
+                        },
+                        "fundingTimeline": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "When the resource's funding started, and any end or renewal dates.",
+                              "title": "Funding timeline"
+                        },
+                        "sampleGovernance": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Bodies and processes that govern the resource's samples.",
+                              "title": "Governance / management for samples"
+                        }
+                  },
+                  "title": "FundingAndGovernance",
+                  "type": "object"
+            },
+            "FundingSourceType": {
+                  "enum": [
+                        "Public",
+                        "Charity",
+                        "Private",
+                        "Uncertain"
+                  ],
+                  "title": "FundingSourceType",
+                  "type": "string"
+            },
+            "FundingSourceTypes": {
+                  "items": {
+                        "$ref": "#/$defs/FundingSourceType"
+                  },
+                  "title": "FundingSourceTypes",
+                  "type": "array"
+            },
+            "Identification": {
+                  "additionalProperties": false,
+                  "properties": {
+                        "name": {
+                              "allOf": [
+                                    {
+                                          "$ref": "#/$defs/TwoHundredFiftyFiveCharacters"
+                                    }
+                              ],
+                              "description": "Full name of the cohort or biobank.",
+                              "title": "Name of resource"
+                        },
+                        "acronym": {
+                              "anyOf": [
+                                    {
+                                          "maxLength": 100,
+                                          "minLength": 1,
+                                          "type": "string"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Short name of the resource.",
+                              "examples": [
+                                    "ABC"
+                              ],
+                              "title": "Acronym or short name"
+                        },
+                        "contactPoints": {
+                              "anyOf": [
+                                    {
+                                          "items": {
+                                                "format": "email",
+                                                "type": "string"
+                                          },
+                                          "type": "array"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Email addresses for contacting the resource.",
+                              "title": "Resource contact"
+                        },
+                        "participatingInstitutions": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Institutions currently taking part in the resource.",
+                              "title": "Current participating institutions"
+                        },
+                        "leadOrganisation": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Organisation that leads or hosts the resource.",
+                              "title": "Lead organisation / host institution"
+                        },
+                        "geographicLocation": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Where the resource and its participants are located.",
+                              "title": "Geographic location"
+                        },
+                        "size": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Size of the resource, as described by the source. Free text because sources count patients, samples or both.",
+                              "title": "Number of patients and/or samples"
+                        },
+                        "followUp": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/QualifiedAnswer"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Whether participants are followed up or can be recalled.",
+                              "title": "Patient follow-up / recall"
+                        },
+                        "ehrLink": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/QualifiedAnswer"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Whether the resource is linked to electronic health records.",
+                              "title": "EHR link"
+                        },
+                        "other": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Any further identification detail, such as the resource's status or history.",
+                              "title": "Other (identification)"
+                        }
+                  },
+                  "required": [
+                        "name"
+                  ],
+                  "title": "Identification",
+                  "type": "object"
+            },
+            "MissingValue": {
+                  "additionalProperties": false,
+                  "properties": {
+                        "field": {
+                              "description": "Dot-separated path of the missing field, for example consentAndAccess.other.",
+                              "examples": [
+                                    "consentAndAccess.other"
+                              ],
+                              "maxLength": 255,
+                              "pattern": "^[A-Za-z][A-Za-z0-9]*(\\.[A-Za-z][A-Za-z0-9]*)*$",
+                              "title": "Field",
+                              "type": "string"
+                        },
+                        "reason": {
+                              "allOf": [
+                                    {
+                                          "$ref": "#/$defs/MissingValueReason"
+                                    }
+                              ],
+                              "description": "Why the value is missing. 'not applicable': the field does not apply to this record. 'not collected': the value will always be missing. 'not provided': the value may be added later. 'restricted access': the value exists but cannot be included in a public record.",
+                              "title": "Reason"
+                        }
+                  },
+                  "required": [
+                        "field",
+                        "reason"
+                  ],
+                  "title": "MissingValue",
+                  "type": "object"
+            },
+            "MissingValueReason": {
+                  "enum": [
+                        "not applicable",
+                        "not collected",
+                        "not provided",
+                        "restricted access"
+                  ],
+                  "title": "MissingValueReason",
+                  "type": "string"
+            },
+            "OneHundredFiftyCharacters": {
+                  "maxLength": 150,
+                  "minLength": 2,
+                  "title": "OneHundredFiftyCharacters",
+                  "type": "string"
+            },
+            "QualifiedAnswer": {
+                  "additionalProperties": false,
+                  "description": "A Yes/No/Uncertain answer plus the supporting text it was taken from.",
+                  "properties": {
+                        "answer": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/YesNoUncertain"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                              "title": "Answer"
+                        },
+                        "detail": {
+                              "anyOf": [
+                                    {
+                                          "$ref": "#/$defs/RichText"
+                                    },
+                                    {
+                                          "type": "null"
+                                    }
+                              ],
+                              "default": null,
+                              "description": "Supporting text for the answer, in full as supplied.",
+                              "title": "Detail"
+                        }
+                  },
+                  "title": "QualifiedAnswer",
+                  "type": "object"
+            },
+            "RichText": {
+                  "contentMediaType": "text/html",
+                  "maxLength": 50000,
+                  "minLength": 1,
+                  "title": "RichText",
+                  "type": "string"
+            },
+            "Semver": {
+                  "pattern": "^([0-9]+)\\.([0-9]+)\\.([0-9]+)$",
+                  "title": "Semver",
+                  "type": "string"
+            },
+            "TwoHundredFiftyFiveCharacters": {
+                  "maxLength": 255,
+                  "minLength": 2,
+                  "title": "TwoHundredFiftyFiveCharacters",
+                  "type": "string"
+            },
+            "Url": {
+                  "anyOf": [
+                        {
+                              "format": "uri",
+                              "minLength": 1,
+                              "type": "string"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "title": "Url"
+            },
+            "YesNoUncertain": {
+                  "enum": [
+                        "Yes",
+                        "No",
+                        "Uncertain"
+                  ],
+                  "title": "YesNoUncertain",
+                  "type": "string"
+            }
+      },
+      "additionalProperties": false,
+      "properties": {
+            "id": {
+                  "anyOf": [
+                        {
+                              "minimum": 1,
+                              "type": "integer"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "default": null,
+                  "description": "Numeric identifier for the resource page.",
+                  "title": "Identifier"
+            },
+            "pid": {
+                  "allOf": [
+                        {
+                              "$ref": "#/$defs/OneHundredFiftyCharacters"
+                        }
+                  ],
+                  "description": "Persistent identifier for the resource.",
+                  "title": "Persistent identifier"
+            },
+            "version": {
+                  "allOf": [
+                        {
+                              "$ref": "#/$defs/Semver"
+                        }
+                  ],
+                  "description": "Dataset metadata version.",
+                  "examples": [
+                        "1.1.0"
+                  ],
+                  "guidance": "Dataset metadata version should follow standard SEMVER naming conventions (https://semver.org). For example: 1.1.0 major.minor.patch.\\nMajor: Significant/breaking changes.\\nMinor: New features and bug fixes.\\nPatch: Minor fixes without new features.",
+                  "title": "Dataset Version"
+            },
+            "issued": {
+                  "description": "Datetime stamp of when this metadata version was initially issued",
+                  "examples": [
+                        "2024-10-24T00:00:00.000Z"
+                  ],
+                  "format": "date-time",
+                  "title": "Metadata Issued Datetime",
+                  "type": "string"
+            },
+            "modified": {
+                  "description": "Datetime stamp of when this metadata was last modified",
+                  "examples": [
+                        "2024-10-24T00:00:00.000Z"
+                  ],
+                  "format": "date-time",
+                  "title": "Last Modified Datetime",
+                  "type": "string"
+            },
+            "identification": {
+                  "allOf": [
+                        {
+                              "$ref": "#/$defs/Identification"
+                        }
+                  ],
+                  "description": "What the resource is, who runs it, where and how large it is."
+            },
+            "fundingAndGovernance": {
+                  "anyOf": [
+                        {
+                              "$ref": "#/$defs/FundingAndGovernance"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "default": null,
+                  "description": "Who funds the resource, for how long, and how its samples are governed.",
+                  "title": "Funding and governance"
+            },
+            "diseaseAreaSamplesAndData": {
+                  "anyOf": [
+                        {
+                              "$ref": "#/$defs/DiseaseAreaSamplesAndData"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "default": null,
+                  "description": "Clinical focus of the resource and the samples and data it holds.",
+                  "title": "Disease area, samples and data"
+            },
+            "consentAndAccess": {
+                  "anyOf": [
+                        {
+                              "$ref": "#/$defs/ConsentAndAccess"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "default": null,
+                  "description": "How participants consented, and how researchers, including industry, can get access.",
+                  "title": "Consent and access model"
+            },
+            "notes": {
+                  "anyOf": [
+                        {
+                              "$ref": "#/$defs/RichText"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "default": null,
+                  "description": "Further notes on the resource.",
+                  "title": "Notes"
+            },
+            "links": {
+                  "anyOf": [
+                        {
+                              "items": {
+                                    "$ref": "#/$defs/EntityReference"
+                              },
+                              "type": "array"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "default": null,
+                  "description": "Web pages about the resource. The title is the source's label for the link, or the address itself when no label was given.",
+                  "title": "Links"
+            },
+            "missingValues": {
+                  "anyOf": [
+                        {
+                              "items": {
+                                    "$ref": "#/$defs/MissingValue"
+                              },
+                              "type": "array"
+                        },
+                        {
+                              "type": "null"
+                        }
+                  ],
+                  "default": null,
+                  "description": "Fields left out of this record, and why. Each listed field must be absent from the record.",
+                  "title": "Missing values"
+            }
+      },
+      "required": [
+            "pid",
+            "version",
+            "issued",
+            "modified",
+            "identification"
+      ],
+      "title": "Abpi100",
+      "type": "object"
+}

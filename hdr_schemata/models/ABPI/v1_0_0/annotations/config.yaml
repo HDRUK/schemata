@@ -1,0 +1,118 @@
+id:
+  title: "Identifier"
+  description: "Numeric identifier for the resource page."
+pid:
+  title: "Persistent identifier"
+  description: "Persistent identifier for the resource."
+
+# A field whose whole value was a placeholder is left out and listed in missingValues:
+# 'Not applicable' -> not applicable; 'Information not available' (not found in public
+# sources, not that the resource lacks the feature) -> not provided. Placeholders inside
+# longer text, and '[Inferred: ...]' provenance tags, are kept verbatim. 'Uncertain' is an
+# answer, not a missing value.
+
+identification:
+  title: "Identification"
+  description: "What the resource is, who runs it, where and how large it is."
+  name:
+    title: "Name of resource"
+    description: "Full name of the cohort or biobank."
+  acronym:
+    title: "Acronym or short name"
+    description: "Short name of the resource."
+    examples:
+      - "ABC"
+  contactPoints:
+    title: "Resource contact"
+    description: "Email addresses for contacting the resource."
+  participatingInstitutions:
+    title: "Current participating institutions"
+    description: "Institutions currently taking part in the resource."
+  leadOrganisation:
+    title: "Lead organisation / host institution"
+    description: "Organisation that leads or hosts the resource."
+  geographicLocation:
+    title: "Geographic location"
+    description: "Where the resource and its participants are located."
+  size:
+    title: "Number of patients and/or samples"
+    description: "Size of the resource, as described by the source. Free text because sources count patients, samples or both."
+  followUp:
+    title: "Patient follow-up / recall"
+    description: "Whether participants are followed up or can be recalled."
+  ehrLink:
+    title: "EHR link"
+    description: "Whether the resource is linked to electronic health records."
+  other:
+    title: "Other (identification)"
+    description: "Any further identification detail, such as the resource's status or history."
+
+fundingAndGovernance:
+  title: "Funding and governance"
+  description: "Who funds the resource, for how long, and how its samples are governed."
+  fundingSourceType:
+    title: "Funding source type"
+    description: "Categories of the resource's current funding. 'Uncertain' is used alone when the category could not be resolved from sources."
+  currentFunders:
+    title: "Current funding source(s)"
+    description: "Named current funders of the resource, in full."
+  fundingTimeline:
+    title: "Funding timeline"
+    description: "When the resource's funding started, and any end or renewal dates."
+  sampleGovernance:
+    title: "Governance / management for samples"
+    description: "Bodies and processes that govern the resource's samples."
+
+diseaseAreaSamplesAndData:
+  title: "Disease area, samples and data"
+  description: "Clinical focus of the resource and the samples and data it holds."
+  therapeuticArea:
+    title: "Therapeutic area"
+    description: "Broad therapeutic areas the resource covers."
+  therapeuticAreaFocus:
+    title: "Therapeutic area focus"
+    description: "Specific diseases or conditions within those areas."
+  sampleTypes:
+    title: "Type(s) of biological sample collected"
+    description: "Kinds of biological sample the resource holds."
+  clinicalDataTypes:
+    title: "Type(s) of clinical data"
+    description: "Kinds of clinical data the resource holds."
+  supplementaryData:
+    title: "Supplementary data available"
+    description: "Further data available alongside the samples and clinical data."
+  other:
+    title: "Other (samples and data)"
+    description: "Any further detail on samples and data."
+
+consentAndAccess:
+  title: "Consent and access model"
+  description: "How participants consented, and how researchers, including industry, can get access."
+  consentModel:
+    title: "Consent model"
+    description: "How participants consented to the use of their samples and data."
+  accessModel:
+    title: "Access model"
+    description: "How researchers apply for and are granted access."
+  industryAccessibility:
+    title: "Pharmaceutical industry accessibility"
+    description: "Whether the pharmaceutical industry can access the resource."
+  dataLinkage:
+    title: "Data linkage"
+    description: "Whether the resource's data is linked to other data sources."
+  dataLinkageTypes:
+    title: "Types of data linkage"
+    description: "Data sources the resource is linked to."
+  other:
+    title: "Other (consent and access)"
+    description: "Any further detail on consent and access."
+
+notes:
+  title: "Notes"
+  description: "Further notes on the resource."
+links:
+  title: "Links"
+  description: "Web pages about the resource. The title is the source's label for the link, or the address itself when no label was given."
+missingValues:
+  title: "Missing values"
+  description: "Fields left out of this record, and why. Each listed field must be absent from the record."

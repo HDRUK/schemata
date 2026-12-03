@@ -161,3 +161,53 @@ crocod:
   readMore:
     title: "Read more"
     description: "Further documents or links about the trial."
+
+abpi:
+  title: "Cohort or biobank (ABPI)"
+  description: "ABPI cohort and biobank directory content that has no home in the core GWDM sections. Present only on records whose required.recordType is cohortBiobank. Name, acronym, first contact address and current funders are stored in summary.title, summary.shortTitle, summary.contactPoint and summary.funders; the full contact list and funder text are also kept here. summary.abstract is generated from this block (name, lead organisation, location, size, therapeutic area, focus and sample types), leaving out any part listed in missingValues. Free-text answers may contain '[Inferred: ...]' tags marking information the surveyors inferred rather than found stated; they are kept verbatim for the page to show as a label."
+  identification:
+    title: "Identification"
+    description: "Who runs the resource, where and how large it is."
+    contactPoints:
+      title: "Resource contact"
+      description: "Email addresses for contacting the resource."
+    participatingInstitutions:
+      title: "Current participating institutions"
+      description: "Institutions currently taking part in the resource."
+    leadOrganisation:
+      title: "Lead organisation / host institution"
+      description: "Organisation that leads or hosts the resource."
+    geographicLocation:
+      title: "Geographic location"
+      description: "Where the resource and its participants are located."
+    size:
+      title: "Number of patients and/or samples"
+      description: "Size of the resource, as described by the source. Free text because sources count patients, samples or both."
+    followUp:
+      title: "Patient follow-up / recall"
+      description: "Whether participants are followed up or can be recalled."
+    ehrLink:
+      title: "EHR link"
+      description: "Whether the resource is linked to electronic health records."
+    other:
+      title: "Other (identification)"
+      description: "Any further identification detail, such as the resource's status or history."
+  fundingAndGovernance:
+    title: "Funding and governance"
+    description: "Who funds the resource, for how long, and how its samples are governed."
+  diseaseAreaSamplesAndData:
+    title: "Disease area, samples and data"
+    description: "Clinical focus of the resource and the samples and data it holds."
+  consentAndAccess:
+    title: "Consent and access model"
+    description: "How participants consented, and how researchers, including industry, can get access."
+  notes:
+    title: "Notes"
+    description: "Further notes on the resource."
+  links:
+    title: "Links"
+    description: "Web pages about the resource. The title is the source's label for the link, or the address itself when no label was given."
+
+missingValues:
+  title: "Missing values"
+  description: "Fields left out of this record, and why, as dot-separated paths from the top of the record (for example abpi.consentAndAccess.other). Each listed field must be absent from the record."

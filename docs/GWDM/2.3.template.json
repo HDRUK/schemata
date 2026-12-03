@@ -9,7 +9,7 @@
                   "url": "Url[{'anyOf': [{'format': 'uri', 'minLength': 1, 'type': 'string'}, {'type': 'null'}]}] | null"
             },
             "version": "str",
-            "recordType": "RecordType['dataset','caseStudy']"
+            "recordType": "RecordType['dataset','caseStudy','cohortBiobank']"
       },
       "summary": {
             "title": "TwoHundredFiftyFiveCharacters[{'maxLength': 255, 'minLength': 2, 'type': 'string'}]",
@@ -297,5 +297,61 @@
                   "url": "Url[{'anyOf': [{'format': 'uri', 'minLength': 1, 'type': 'string'}, {'type': 'null'}]}] | null"
             },
             "readMore": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]"
+      },
+      "abpi": {
+            "identification": {
+                  "contactPoints": "EmailStr",
+                  "participatingInstitutions": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "leadOrganisation": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "geographicLocation": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "size": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "followUp": {
+                        "answer": "YesNoUncertain['Yes','No','Uncertain'] | null",
+                        "detail": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+                  },
+                  "ehrLink": {
+                        "answer": "YesNoUncertain['Yes','No','Uncertain'] | null",
+                        "detail": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+                  },
+                  "other": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+            },
+            "fundingAndGovernance": {
+                  "fundingSourceType": "FundingSourceTypes[{'$defs': {'FundingSourceType': {'enum': ['Public', 'Charity', 'Private', 'Uncertain'], 'title': 'FundingSourceType', 'type': 'string'}}, 'items': {'$ref': '#/$defs/FundingSourceType'}, 'type': 'array'}] | null",
+                  "currentFunders": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "fundingTimeline": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "sampleGovernance": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+            },
+            "diseaseAreaSamplesAndData": {
+                  "therapeuticArea": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "therapeuticAreaFocus": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "sampleTypes": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "clinicalDataTypes": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "supplementaryData": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "other": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+            },
+            "consentAndAccess": {
+                  "consentModel": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "accessModel": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "industryAccessibility": {
+                        "answer": "YesNoUncertain['Yes','No','Uncertain'] | null",
+                        "detail": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+                  },
+                  "dataLinkage": {
+                        "answer": "YesNoUncertain['Yes','No','Uncertain'] | null",
+                        "detail": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+                  },
+                  "dataLinkageTypes": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+                  "other": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
+            },
+            "notes": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
+            "links": {
+                  "gatewayId": "OneHundredFiftyCharacters[{'maxLength': 150, 'minLength': 2, 'type': 'string'}] | null",
+                  "title": "TwoHundredFiftyFiveCharacters[{'maxLength': 255, 'minLength': 2, 'type': 'string'}]",
+                  "url": "Url[{'anyOf': [{'format': 'uri', 'minLength': 1, 'type': 'string'}, {'type': 'null'}]}] | null"
+            }
+      },
+      "missingValues": {
+            "field": "str",
+            "reason": "MissingValueReason['not applicable','not collected','not provided','restricted access']"
       }
 }

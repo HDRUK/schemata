@@ -134,7 +134,7 @@
                         "guidance": "",
                         "examples": null,
                         "type": [
-                              "RecordType['dataset','caseStudy']"
+                              "RecordType['dataset','caseStudy','cohortBiobank']"
                         ],
                         "is_list": false,
                         "is_optional": false
@@ -3662,6 +3662,681 @@
                         "is_list": true,
                         "is_optional": true,
                         "subItems": []
+                  }
+            ]
+      },
+      {
+            "name": "abpi",
+            "required": false,
+            "title": "Cohort or biobank (ABPI)",
+            "description": "ABPI cohort and biobank directory content that has no home in the core GWDM sections. Present only on records whose required.recordType is cohortBiobank. Name, acronym, first contact address and current funders are stored in summary.title, summary.shortTitle, summary.contactPoint and summary.funders; the full contact list and funder text are also kept here. summary.abstract is generated from this block (name, lead organisation, location, size, therapeutic area, focus and sample types), leaving out any part listed in missingValues. Free-text answers may contain '[Inferred: ...]' tags marking information the surveyors inferred rather than found stated; they are kept verbatim for the page to show as a label.",
+            "guidance": "",
+            "examples": null,
+            "type": [
+                  "CohortBiobank",
+                  "null"
+            ],
+            "is_list": false,
+            "is_optional": true,
+            "subItems": [
+                  {
+                        "name": "identification",
+                        "required": false,
+                        "title": "Identification",
+                        "description": "Who runs the resource, where and how large it is.",
+                        "guidance": "",
+                        "examples": null,
+                        "type": [
+                              "AbpiIdentification",
+                              "null"
+                        ],
+                        "is_list": false,
+                        "is_optional": true,
+                        "subItems": [
+                              {
+                                    "name": "contactPoints",
+                                    "required": false,
+                                    "title": "Resource contact",
+                                    "description": "Email addresses for contacting the resource.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "EmailStr"
+                                    ],
+                                    "is_list": true,
+                                    "is_optional": true
+                              },
+                              {
+                                    "name": "participatingInstitutions",
+                                    "required": false,
+                                    "title": "Current participating institutions",
+                                    "description": "Institutions currently taking part in the resource.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "leadOrganisation",
+                                    "required": false,
+                                    "title": "Lead organisation / host institution",
+                                    "description": "Organisation that leads or hosts the resource.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "geographicLocation",
+                                    "required": false,
+                                    "title": "Geographic location",
+                                    "description": "Where the resource and its participants are located.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "size",
+                                    "required": false,
+                                    "title": "Number of patients and/or samples",
+                                    "description": "Size of the resource, as described by the source. Free text because sources count patients, samples or both.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "followUp",
+                                    "required": false,
+                                    "title": "Patient follow-up / recall",
+                                    "description": "Whether participants are followed up or can be recalled.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "QualifiedAnswer",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": [
+                                          {
+                                                "name": "answer",
+                                                "required": false,
+                                                "title": "Answer",
+                                                "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "YesNoUncertain['Yes','No','Uncertain']",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true
+                                          },
+                                          {
+                                                "name": "detail",
+                                                "required": false,
+                                                "title": "Detail",
+                                                "description": "Supporting text for the answer, in full as supplied.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true,
+                                                "subItems": []
+                                          }
+                                    ]
+                              },
+                              {
+                                    "name": "ehrLink",
+                                    "required": false,
+                                    "title": "EHR link",
+                                    "description": "Whether the resource is linked to electronic health records.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "QualifiedAnswer",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": [
+                                          {
+                                                "name": "answer",
+                                                "required": false,
+                                                "title": "Answer",
+                                                "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "YesNoUncertain['Yes','No','Uncertain']",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true
+                                          },
+                                          {
+                                                "name": "detail",
+                                                "required": false,
+                                                "title": "Detail",
+                                                "description": "Supporting text for the answer, in full as supplied.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true,
+                                                "subItems": []
+                                          }
+                                    ]
+                              },
+                              {
+                                    "name": "other",
+                                    "required": false,
+                                    "title": "Other (identification)",
+                                    "description": "Any further identification detail, such as the resource's status or history.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              }
+                        ]
+                  },
+                  {
+                        "name": "fundingAndGovernance",
+                        "required": false,
+                        "title": "Funding and governance",
+                        "description": "Who funds the resource, for how long, and how its samples are governed.",
+                        "guidance": "",
+                        "examples": null,
+                        "type": [
+                              "FundingAndGovernance",
+                              "null"
+                        ],
+                        "is_list": false,
+                        "is_optional": true,
+                        "subItems": [
+                              {
+                                    "name": "fundingSourceType",
+                                    "required": false,
+                                    "title": "Funding source type",
+                                    "description": "Categories of the resource's current funding. 'Uncertain' is used alone when the category could not be resolved from sources.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "FundingSourceTypes[{'$defs': {'FundingSourceType': {'enum': ['Public', 'Charity', 'Private', 'Uncertain'], 'title': 'FundingSourceType', 'type': 'string'}}, 'items': {'$ref': '#/$defs/FundingSourceType'}, 'type': 'array'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "currentFunders",
+                                    "required": false,
+                                    "title": "Current funding source(s)",
+                                    "description": "Named current funders of the resource, in full.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "fundingTimeline",
+                                    "required": false,
+                                    "title": "Funding timeline",
+                                    "description": "When the resource's funding started, and any end or renewal dates.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "sampleGovernance",
+                                    "required": false,
+                                    "title": "Governance / management for samples",
+                                    "description": "Bodies and processes that govern the resource's samples.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              }
+                        ]
+                  },
+                  {
+                        "name": "diseaseAreaSamplesAndData",
+                        "required": false,
+                        "title": "Disease area, samples and data",
+                        "description": "Clinical focus of the resource and the samples and data it holds.",
+                        "guidance": "",
+                        "examples": null,
+                        "type": [
+                              "DiseaseAreaSamplesAndData",
+                              "null"
+                        ],
+                        "is_list": false,
+                        "is_optional": true,
+                        "subItems": [
+                              {
+                                    "name": "therapeuticArea",
+                                    "required": false,
+                                    "title": "Therapeutic area",
+                                    "description": "Broad therapeutic areas the resource covers.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "therapeuticAreaFocus",
+                                    "required": false,
+                                    "title": "Therapeutic area focus",
+                                    "description": "Specific diseases or conditions within those areas.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "sampleTypes",
+                                    "required": false,
+                                    "title": "Type(s) of biological sample collected",
+                                    "description": "Kinds of biological sample the resource holds.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "clinicalDataTypes",
+                                    "required": false,
+                                    "title": "Type(s) of clinical data",
+                                    "description": "Kinds of clinical data the resource holds.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "supplementaryData",
+                                    "required": false,
+                                    "title": "Supplementary data available",
+                                    "description": "Further data available alongside the samples and clinical data.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "other",
+                                    "required": false,
+                                    "title": "Other (samples and data)",
+                                    "description": "Any further detail on samples and data.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              }
+                        ]
+                  },
+                  {
+                        "name": "consentAndAccess",
+                        "required": false,
+                        "title": "Consent and access model",
+                        "description": "How participants consented, and how researchers, including industry, can get access.",
+                        "guidance": "",
+                        "examples": null,
+                        "type": [
+                              "ConsentAndAccess",
+                              "null"
+                        ],
+                        "is_list": false,
+                        "is_optional": true,
+                        "subItems": [
+                              {
+                                    "name": "consentModel",
+                                    "required": false,
+                                    "title": "Consent model",
+                                    "description": "How participants consented to the use of their samples and data.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "accessModel",
+                                    "required": false,
+                                    "title": "Access model",
+                                    "description": "How researchers apply for and are granted access.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "industryAccessibility",
+                                    "required": false,
+                                    "title": "Pharmaceutical industry accessibility",
+                                    "description": "Whether the pharmaceutical industry can access the resource.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "QualifiedAnswer",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": [
+                                          {
+                                                "name": "answer",
+                                                "required": false,
+                                                "title": "Answer",
+                                                "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "YesNoUncertain['Yes','No','Uncertain']",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true
+                                          },
+                                          {
+                                                "name": "detail",
+                                                "required": false,
+                                                "title": "Detail",
+                                                "description": "Supporting text for the answer, in full as supplied.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true,
+                                                "subItems": []
+                                          }
+                                    ]
+                              },
+                              {
+                                    "name": "dataLinkage",
+                                    "required": false,
+                                    "title": "Data linkage",
+                                    "description": "Whether the resource's data is linked to other data sources.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "QualifiedAnswer",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": [
+                                          {
+                                                "name": "answer",
+                                                "required": false,
+                                                "title": "Answer",
+                                                "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "YesNoUncertain['Yes','No','Uncertain']",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true
+                                          },
+                                          {
+                                                "name": "detail",
+                                                "required": false,
+                                                "title": "Detail",
+                                                "description": "Supporting text for the answer, in full as supplied.",
+                                                "guidance": "",
+                                                "examples": null,
+                                                "type": [
+                                                      "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                                      "null"
+                                                ],
+                                                "is_list": false,
+                                                "is_optional": true,
+                                                "subItems": []
+                                          }
+                                    ]
+                              },
+                              {
+                                    "name": "dataLinkageTypes",
+                                    "required": false,
+                                    "title": "Types of data linkage",
+                                    "description": "Data sources the resource is linked to.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "other",
+                                    "required": false,
+                                    "title": "Other (consent and access)",
+                                    "description": "Any further detail on consent and access.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              }
+                        ]
+                  },
+                  {
+                        "name": "notes",
+                        "required": false,
+                        "title": "Notes",
+                        "description": "Further notes on the resource.",
+                        "guidance": "",
+                        "examples": null,
+                        "type": [
+                              "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
+                              "null"
+                        ],
+                        "is_list": false,
+                        "is_optional": true,
+                        "subItems": []
+                  },
+                  {
+                        "name": "links",
+                        "required": false,
+                        "title": "Links",
+                        "description": "Web pages about the resource. The title is the source's label for the link, or the address itself when no label was given.",
+                        "guidance": "",
+                        "examples": null,
+                        "type": [
+                              "EntityReference"
+                        ],
+                        "is_list": true,
+                        "is_optional": true,
+                        "subItems": [
+                              {
+                                    "name": "gatewayId",
+                                    "required": false,
+                                    "title": "Gateway identifier",
+                                    "description": "Identifier of the entity on the Gateway, as text, if it is listed there. Leave empty for entities that are not on the Gateway.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "OneHundredFiftyCharacters[{'maxLength': 150, 'minLength': 2, 'type': 'string'}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "title",
+                                    "required": true,
+                                    "title": "Title",
+                                    "description": "Name of the entity, shown whether or not it is listed on the Gateway.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "TwoHundredFiftyFiveCharacters[{'maxLength': 255, 'minLength': 2, 'type': 'string'}]"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": false,
+                                    "subItems": []
+                              },
+                              {
+                                    "name": "url",
+                                    "required": false,
+                                    "title": "URL",
+                                    "description": "Link to the entity, for entities that are not on the Gateway.",
+                                    "guidance": "",
+                                    "examples": null,
+                                    "type": [
+                                          "Url[{'anyOf': [{'format': 'uri', 'minLength': 1, 'type': 'string'}, {'type': 'null'}]}]",
+                                          "null"
+                                    ],
+                                    "is_list": false,
+                                    "is_optional": true,
+                                    "subItems": []
+                              }
+                        ]
+                  }
+            ]
+      },
+      {
+            "name": "missingValues",
+            "required": false,
+            "title": "Missing values",
+            "description": "Fields left out of this record, and why, as dot-separated paths from the top of the record (for example abpi.consentAndAccess.other). Each listed field must be absent from the record.",
+            "guidance": "",
+            "examples": null,
+            "type": [
+                  "MissingValue"
+            ],
+            "is_list": true,
+            "is_optional": true,
+            "subItems": [
+                  {
+                        "name": "field",
+                        "required": true,
+                        "title": "Field",
+                        "description": "Dot-separated path of the missing field, for example consentAndAccess.other.",
+                        "guidance": "",
+                        "examples": [
+                              "consentAndAccess.other"
+                        ],
+                        "type": [
+                              "str"
+                        ],
+                        "is_list": false,
+                        "is_optional": false
+                  },
+                  {
+                        "name": "reason",
+                        "required": true,
+                        "title": "Reason",
+                        "description": "Why the value is missing. 'not applicable': the field does not apply to this record. 'not collected': the value will always be missing. 'not provided': the value may be added later. 'restricted access': the value exists but cannot be included in a public record.",
+                        "guidance": "",
+                        "examples": null,
+                        "type": [
+                              "MissingValueReason['not applicable','not collected','not provided','restricted access']"
+                        ],
+                        "is_list": false,
+                        "is_optional": false
                   }
             ]
       }
