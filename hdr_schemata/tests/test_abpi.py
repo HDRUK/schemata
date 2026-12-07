@@ -88,8 +88,18 @@ class TestAbpi100:
     def test_missing_values_are_parsed(self):
         record = Abpi100(**self.metadata)
         reasons = {m.field: m.reason.value for m in record.missingValues}
-        assert reasons["diseaseAreaSamplesAndData.supplementaryData"] == "not provided"
-        assert record.diseaseAreaSamplesAndData.supplementaryData is None
+        assert reasons["diseaseAreaSamplesAndData.other"] == "not provided"
+        assert record.diseaseAreaSamplesAndData.other is None
+
+    def test_supplementary_data_is_part_of_clinical_data(self):
+        # The survey merged "Supplementary data available" into
+        # "Clinical and supplementary data" (2026-12-04); one field holds both.
+        metadata = copy.deepcopy(self.metadata)
+        metadata["diseaseAreaSamplesAndData"]["supplementaryData"] = "Genotyping"
+        with pytest.raises(ValidationError):
+            Abpi100(**metadata)
+        field = Abpi100.model_json_schema()["$defs"]["DiseaseAreaSamplesAndData"]["properties"]["clinicalDataTypes"]
+        assert field["title"] == "Clinical and supplementary data"
 
     @pytest.mark.parametrize(
         "reason", ["not applicable", "not collected", "not provided", "restricted access"]

@@ -4011,23 +4011,8 @@
                               {
                                     "name": "clinicalDataTypes",
                                     "required": false,
-                                    "title": "Type(s) of clinical data",
-                                    "description": "Kinds of clinical data the resource holds.",
-                                    "guidance": "",
-                                    "examples": null,
-                                    "type": [
-                                          "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}]",
-                                          "null"
-                                    ],
-                                    "is_list": false,
-                                    "is_optional": true,
-                                    "subItems": []
-                              },
-                              {
-                                    "name": "supplementaryData",
-                                    "required": false,
-                                    "title": "Supplementary data available",
-                                    "description": "Further data available alongside the samples and clinical data.",
+                                    "title": "Clinical and supplementary data",
+                                    "description": "Kinds of clinical data the resource holds, and any further data available alongside the samples, such as genomic, imaging or linked records.",
                                     "guidance": "",
                                     "examples": null,
                                     "type": [

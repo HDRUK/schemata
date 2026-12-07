@@ -85,10 +85,6 @@ class DiseaseAreaSamplesAndData(BaseModel):
         None, **an.diseaseAreaSamplesAndData.clinicalDataTypes.__dict__
     )
 
-    supplementaryData: Optional[RichText] = Field(
-        None, **an.diseaseAreaSamplesAndData.supplementaryData.__dict__
-    )
-
     other: Optional[RichText] = Field(None, **an.diseaseAreaSamplesAndData.other.__dict__)
 
 
