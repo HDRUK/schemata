@@ -3251,8 +3251,8 @@
             },
             {
                   "required": false,
-                  "title": "Type(s) of clinical data",
-                  "description": "Kinds of clinical data the resource holds.",
+                  "title": "Clinical and supplementary data",
+                  "description": "Kinds of clinical data the resource holds, and any further data available alongside the samples, such as genomic, imaging or linked records.",
                   "guidance": "",
                   "examples": null,
                   "is_list": false,
@@ -3265,23 +3265,6 @@
                         "type": "string"
                   },
                   "location": "abpi.diseaseAreaSamplesAndData.clinicalDataTypes"
-            },
-            {
-                  "required": false,
-                  "title": "Supplementary data available",
-                  "description": "Further data available alongside the samples and clinical data.",
-                  "guidance": "",
-                  "examples": null,
-                  "is_list": false,
-                  "is_optional": true,
-                  "types": {
-                        "contentMediaType": "text/html",
-                        "maxLength": 50000,
-                        "minLength": 1,
-                        "title": "RichText",
-                        "type": "string"
-                  },
-                  "location": "abpi.diseaseAreaSamplesAndData.supplementaryData"
             },
             {
                   "required": false,

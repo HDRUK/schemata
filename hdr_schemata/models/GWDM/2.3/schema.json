@@ -1286,21 +1286,8 @@
                                     }
                               ],
                               "default": null,
-                              "description": "Kinds of clinical data the resource holds.",
-                              "title": "Type(s) of clinical data"
-                        },
-                        "supplementaryData": {
-                              "anyOf": [
-                                    {
-                                          "$ref": "#/$defs/RichText"
-                                    },
-                                    {
-                                          "type": "null"
-                                    }
-                              ],
-                              "default": null,
-                              "description": "Further data available alongside the samples and clinical data.",
-                              "title": "Supplementary data available"
+                              "description": "Kinds of clinical data the resource holds, and any further data available alongside the samples, such as genomic, imaging or linked records.",
+                              "title": "Clinical and supplementary data"
                         },
                         "other": {
                               "anyOf": [

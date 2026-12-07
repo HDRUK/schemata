@@ -76,11 +76,8 @@ diseaseAreaSamplesAndData:
     title: "Type(s) of biological sample collected"
     description: "Kinds of biological sample the resource holds."
   clinicalDataTypes:
-    title: "Type(s) of clinical data"
-    description: "Kinds of clinical data the resource holds."
-  supplementaryData:
-    title: "Supplementary data available"
-    description: "Further data available alongside the samples and clinical data."
+    title: "Clinical and supplementary data"
+    description: "Kinds of clinical data the resource holds, and any further data available alongside the samples, such as genomic, imaging or linked records."
   other:
     title: "Other (samples and data)"
     description: "Any further detail on samples and data."

@@ -326,7 +326,6 @@
                   "therapeuticAreaFocus": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
                   "sampleTypes": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
                   "clinicalDataTypes": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
-                  "supplementaryData": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null",
                   "other": "RichText[{'contentMediaType': 'text/html', 'maxLength': 50000, 'minLength': 1, 'type': 'string'}] | null"
             },
             "consentAndAccess": {
