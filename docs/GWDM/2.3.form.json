@@ -100,7 +100,8 @@
                         "type": "string",
                         "options": [
                               "dataset",
-                              "caseStudy"
+                              "caseStudy",
+                              "cohortBiobank"
                         ]
                   },
                   "location": "required.recordType"
@@ -2950,6 +2951,572 @@
                         "type": "string"
                   },
                   "location": "crocod.readMore"
+            },
+            {
+                  "required": false,
+                  "title": "Resource contact",
+                  "description": "Email addresses for contacting the resource.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": true,
+                  "is_optional": true,
+                  "types": "EmailStr",
+                  "location": "abpi.identification.contactPoints"
+            },
+            {
+                  "required": false,
+                  "title": "Current participating institutions",
+                  "description": "Institutions currently taking part in the resource.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.identification.participatingInstitutions"
+            },
+            {
+                  "required": false,
+                  "title": "Lead organisation / host institution",
+                  "description": "Organisation that leads or hosts the resource.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.identification.leadOrganisation"
+            },
+            {
+                  "required": false,
+                  "title": "Geographic location",
+                  "description": "Where the resource and its participants are located.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.identification.geographicLocation"
+            },
+            {
+                  "required": false,
+                  "title": "Number of patients and/or samples",
+                  "description": "Size of the resource, as described by the source. Free text because sources count patients, samples or both.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.identification.size"
+            },
+            {
+                  "required": false,
+                  "title": "Answer",
+                  "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "type": "string",
+                        "options": [
+                              "Yes",
+                              "No",
+                              "Uncertain"
+                        ]
+                  },
+                  "location": "abpi.identification.followUp.answer"
+            },
+            {
+                  "required": false,
+                  "title": "Detail",
+                  "description": "Supporting text for the answer, in full as supplied.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.identification.followUp.detail"
+            },
+            {
+                  "required": false,
+                  "title": "Answer",
+                  "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "type": "string",
+                        "options": [
+                              "Yes",
+                              "No",
+                              "Uncertain"
+                        ]
+                  },
+                  "location": "abpi.identification.ehrLink.answer"
+            },
+            {
+                  "required": false,
+                  "title": "Detail",
+                  "description": "Supporting text for the answer, in full as supplied.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.identification.ehrLink.detail"
+            },
+            {
+                  "required": false,
+                  "title": "Other (identification)",
+                  "description": "Any further identification detail, such as the resource's status or history.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.identification.other"
+            },
+            {
+                  "required": false,
+                  "title": "Funding source type",
+                  "description": "Categories of the resource's current funding. 'Uncertain' is used alone when the category could not be resolved from sources.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "$defs": {
+                              "FundingSourceType": {
+                                    "enum": [
+                                          "Public",
+                                          "Charity",
+                                          "Private",
+                                          "Uncertain"
+                                    ],
+                                    "title": "FundingSourceType",
+                                    "type": "string"
+                              }
+                        },
+                        "items": {
+                              "$ref": "#/$defs/FundingSourceType"
+                        },
+                        "title": "FundingSourceTypes",
+                        "type": "array"
+                  },
+                  "location": "abpi.fundingAndGovernance.fundingSourceType"
+            },
+            {
+                  "required": false,
+                  "title": "Current funding source(s)",
+                  "description": "Named current funders of the resource, in full.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.fundingAndGovernance.currentFunders"
+            },
+            {
+                  "required": false,
+                  "title": "Funding timeline",
+                  "description": "When the resource's funding started, and any end or renewal dates.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.fundingAndGovernance.fundingTimeline"
+            },
+            {
+                  "required": false,
+                  "title": "Governance / management for samples",
+                  "description": "Bodies and processes that govern the resource's samples.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.fundingAndGovernance.sampleGovernance"
+            },
+            {
+                  "required": false,
+                  "title": "Therapeutic area",
+                  "description": "Broad therapeutic areas the resource covers.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.diseaseAreaSamplesAndData.therapeuticArea"
+            },
+            {
+                  "required": false,
+                  "title": "Therapeutic area focus",
+                  "description": "Specific diseases or conditions within those areas.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.diseaseAreaSamplesAndData.therapeuticAreaFocus"
+            },
+            {
+                  "required": false,
+                  "title": "Type(s) of biological sample collected",
+                  "description": "Kinds of biological sample the resource holds.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.diseaseAreaSamplesAndData.sampleTypes"
+            },
+            {
+                  "required": false,
+                  "title": "Clinical and supplementary data",
+                  "description": "Kinds of clinical data the resource holds, and any further data available alongside the samples, such as genomic, imaging or linked records.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.diseaseAreaSamplesAndData.clinicalDataTypes"
+            },
+            {
+                  "required": false,
+                  "title": "Other (samples and data)",
+                  "description": "Any further detail on samples and data.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.diseaseAreaSamplesAndData.other"
+            },
+            {
+                  "required": false,
+                  "title": "Consent model",
+                  "description": "How participants consented to the use of their samples and data.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.consentAndAccess.consentModel"
+            },
+            {
+                  "required": false,
+                  "title": "Access model",
+                  "description": "How researchers apply for and are granted access.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.consentAndAccess.accessModel"
+            },
+            {
+                  "required": false,
+                  "title": "Answer",
+                  "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "type": "string",
+                        "options": [
+                              "Yes",
+                              "No",
+                              "Uncertain"
+                        ]
+                  },
+                  "location": "abpi.consentAndAccess.industryAccessibility.answer"
+            },
+            {
+                  "required": false,
+                  "title": "Detail",
+                  "description": "Supporting text for the answer, in full as supplied.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.consentAndAccess.industryAccessibility.detail"
+            },
+            {
+                  "required": false,
+                  "title": "Answer",
+                  "description": "Yes, No or Uncertain. Uncertain means public sources were ambiguous or conflicting, not that the answer is No.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "type": "string",
+                        "options": [
+                              "Yes",
+                              "No",
+                              "Uncertain"
+                        ]
+                  },
+                  "location": "abpi.consentAndAccess.dataLinkage.answer"
+            },
+            {
+                  "required": false,
+                  "title": "Detail",
+                  "description": "Supporting text for the answer, in full as supplied.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.consentAndAccess.dataLinkage.detail"
+            },
+            {
+                  "required": false,
+                  "title": "Types of data linkage",
+                  "description": "Data sources the resource is linked to.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.consentAndAccess.dataLinkageTypes"
+            },
+            {
+                  "required": false,
+                  "title": "Other (consent and access)",
+                  "description": "Any further detail on consent and access.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.consentAndAccess.other"
+            },
+            {
+                  "required": false,
+                  "title": "Notes",
+                  "description": "Further notes on the resource.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "contentMediaType": "text/html",
+                        "maxLength": 50000,
+                        "minLength": 1,
+                        "title": "RichText",
+                        "type": "string"
+                  },
+                  "location": "abpi.notes"
+            },
+            {
+                  "required": false,
+                  "title": "Gateway identifier",
+                  "description": "Identifier of the entity on the Gateway, as text, if it is listed there. Leave empty for entities that are not on the Gateway.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "maxLength": 150,
+                        "minLength": 2,
+                        "title": "OneHundredFiftyCharacters",
+                        "type": "string"
+                  },
+                  "location": "abpi.links.gatewayId"
+            },
+            {
+                  "required": true,
+                  "title": "Title",
+                  "description": "Name of the entity, shown whether or not it is listed on the Gateway.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": false,
+                  "types": {
+                        "maxLength": 255,
+                        "minLength": 2,
+                        "title": "TwoHundredFiftyFiveCharacters",
+                        "type": "string"
+                  },
+                  "location": "abpi.links.title"
+            },
+            {
+                  "required": false,
+                  "title": "URL",
+                  "description": "Link to the entity, for entities that are not on the Gateway.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": true,
+                  "types": {
+                        "title": "Url",
+                        "format": "uri",
+                        "minLength": 1,
+                        "type": "string"
+                  },
+                  "location": "abpi.links.url"
+            },
+            {
+                  "required": true,
+                  "title": "Field",
+                  "description": "Dot-separated path of the missing field, for example consentAndAccess.other.",
+                  "guidance": "",
+                  "examples": [
+                        "consentAndAccess.other"
+                  ],
+                  "is_list": false,
+                  "is_optional": false,
+                  "types": "str",
+                  "location": "missingValues.field"
+            },
+            {
+                  "required": true,
+                  "title": "Reason",
+                  "description": "Why the value is missing. 'not applicable': the field does not apply to this record. 'not collected': the value will always be missing. 'not provided': the value may be added later. 'restricted access': the value exists but cannot be included in a public record.",
+                  "guidance": "",
+                  "examples": null,
+                  "is_list": false,
+                  "is_optional": false,
+                  "types": {
+                        "type": "string",
+                        "options": [
+                              "not applicable",
+                              "not collected",
+                              "not provided",
+                              "restricted access"
+                        ]
+                  },
+                  "location": "missingValues.reason"
             }
       ],
       "url_regex": "^\\s*((https?:\\/\\/)*([a-zA-Z0-9-]+\\.?)+[a-zA-Z]{2,}(:\\d+)?(\\/[^\\s]*)?(\n)?)+$"
