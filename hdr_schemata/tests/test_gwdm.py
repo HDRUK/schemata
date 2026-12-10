@@ -1,6 +1,7 @@
 import copy
 import json
 
+import pytest
 from pydantic import ValidationError
 
 from hdr_schemata.models.GWDM import Gwdm10, Gwdm22, Gwdm23
@@ -136,3 +137,88 @@ class TestGwdm23CaseStudy:
             assert False, "expected ValidationError for crocod on a dataset"
         except ValidationError:
             pass
+
+
+class TestGwdm23CohortBiobank:
+    metadata = json.load(open("../examples/GWDM/2.3/cohort_biobank.json"))
+
+    def test_validation(self):
+        assert Gwdm23(**self.metadata).required.recordType.value == "cohortBiobank"
+
+    def test_cohort_biobank_without_abpi_is_rejected(self):
+        metadata = {k: v for k, v in self.metadata.items() if k != "abpi"}
+        with pytest.raises(ValidationError):
+            Gwdm23(**metadata)
+
+    def test_abpi_on_a_dataset_is_rejected(self):
+        metadata = copy.deepcopy(self.metadata)
+        metadata["required"]["recordType"] = "dataset"
+        with pytest.raises(ValidationError):
+            Gwdm23(**metadata)
+
+    def test_abpi_on_a_case_study_is_rejected(self):
+        metadata = copy.deepcopy(self.metadata)
+        metadata["required"]["recordType"] = "caseStudy"
+        with pytest.raises(ValidationError):
+            Gwdm23(**metadata)
+
+    def test_name_and_acronym_live_in_summary_not_abpi(self):
+        metadata = copy.deepcopy(self.metadata)
+        metadata["abpi"]["identification"]["name"] = "Example Regional Cardiometabolic Biobank"
+        with pytest.raises(ValidationError):
+            Gwdm23(**metadata)
+
+    def test_abpi_matches_abpi_model(self):
+        from hdr_schemata.models.ABPI import Abpi100
+
+        abpi = json.load(open("../examples/ABPI/1.0.0/example.json"))
+        gwdm = Gwdm23(**self.metadata)
+        assert gwdm.summary.title.root == abpi["identification"]["name"]
+        assert gwdm.summary.shortTitle.root == abpi["identification"]["acronym"]
+        assert Abpi100(**abpi).consentAndAccess == gwdm.abpi.consentAndAccess
+
+    def test_missing_values_use_paths_from_the_record_root(self):
+        gwdm = Gwdm23(**self.metadata)
+        assert {m.field for m in gwdm.missingValues} >= {"abpi.consentAndAccess.other"}
+
+    def test_missing_value_can_name_a_core_field(self):
+        metadata = copy.deepcopy(self.metadata)
+        del metadata["summary"]["shortTitle"]
+        metadata["missingValues"].append({"field": "summary.shortTitle", "reason": "not provided"})
+        assert Gwdm23(**metadata)
+
+    def test_missing_value_path_relative_to_abpi_is_rejected(self):
+        metadata = copy.deepcopy(self.metadata)
+        metadata["missingValues"].append({"field": "consentAndAccess.other", "reason": "not applicable"})
+        with pytest.raises(ValidationError):
+            Gwdm23(**metadata)
+
+    def test_missing_value_for_a_field_with_a_value_is_rejected(self):
+        metadata = copy.deepcopy(self.metadata)
+        metadata["missingValues"].append({"field": "summary.title", "reason": "not provided"})
+        with pytest.raises(ValidationError):
+            Gwdm23(**metadata)
+
+    def test_funders_accepts_abpi_prose(self):
+        # ABPI funders are prose, not a comma list; the record relies on
+        # summary.funders accepting them as-is.
+        metadata = copy.deepcopy(self.metadata)
+        metadata["summary"]["funders"] = (
+            "Core funding from the Example Research Council (2015-2025, renewed to 2030), "
+            "with sample storage supported by Example Heart Charity; "
+            "industry partners contribute through access fees."
+        )
+        assert Gwdm23(**metadata).summary.funders is not None
+
+    def test_example_abstract_follows_the_abpi_template(self):
+        # Traser builds summary.abstract from this template; the example is
+        # the exemplar sent to ABPI, so it must read exactly as traser writes it.
+        # ABPI does not say whether an entry is a cohort or a biobank, so the
+        # template names neither on its own.
+        assert self.metadata["summary"]["abstract"] == (
+            "Example Regional Cardiometabolic Biobank is a cohort or biobank led by Example University "
+            "in North West England (~12,000 participants; ~40,000 serum and plasma aliquots). "
+            "Therapeutic area: Cardiovascular; metabolic. "
+            "Focus: Type 2 diabetes, coronary heart disease and heart failure. "
+            "Samples: Serum; plasma; whole blood (DNA)."
+        )
